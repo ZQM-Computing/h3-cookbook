@@ -27,12 +27,12 @@ An **H3 geospatial indexing and hexagonal aggregation cookbook** for point-to-ce
 
 ## Who this is for
 
-Data scientists, urban planners, and logistics analysts who aggregate point data into regular cells. H3's hexagonal grid avoids the distortion quirks of square grids and nests cleanly across resolutions.
+Data scientists, urban planners, and logistics analysts who aggregate point data into hierarchical global cells. H3 uses mostly hexagonal cells with a small number of pentagons; cell area and shape vary by location, so H3 should not be treated as an equal-area grid.
 
 ## Prerequisites
 
 - Python 3.11+
-- `h3 >= 4.0`, `duckdb >= 1.0` (for the DuckDB example)
+The project installation includes `h3`, `duckdb`, `matplotlib`, `numpy`, and `pandas`. The DuckDB example also installs/loads the H3 community extension at runtime.
 
 ```bash
 pip install -e .
@@ -63,9 +63,9 @@ package to install.
 | 01 | `01-indexing` | Point → H3 cell and cell → point round-trips |
 | 02 | `02-aggregation` | Binning synthetic points and aggregating counts by cell |
 | 03 | `03-visualization` | Static and interactive maps of H3 grids (center cell + neighbors) |
-| 04 | `04-comparison` | H3 vs. S2 vs. geohash across resolutions |
+| 04 | `04-comparison` | H3 cell area and hierarchy across selected resolutions |
 | 05 | `05-duckdb-integration` | H3 in analytical SQL via the DuckDB H3 community extension |
-| 06 | `06-performance` | Benchmarks: indexing throughput and optimization notes |
+| 06 | `06-performance` | Single-run synthetic timing demonstration: indexing, cell centers, aggregation, and grid-disk calls |
 
 ## Repository layout
 
@@ -92,7 +92,7 @@ python -m ruff format --check examples tests
 python -m pytest -q
 ```
 
-CI installs the declared runtime dependencies, enforces Ruff lint and formatting checks across `examples/` and `tests/`, and executes all six examples, checks expected output markers, validates generated PNG artifacts, and compiles every example. The DuckDB integration test installs and loads the H3 community extension, so it also requires network access to the DuckDB extension repository.
+CI installs the declared runtime dependencies, enforces Ruff lint and formatting checks across `examples/` and `tests/`, and executes all six examples, checks expected output markers, validates generated PNG artifacts, and compiles every example. The DuckDB integration test installs and loads the H3 community extension, so it also requires network access to the DuckDB extension repository. Example 06 reports one local timing pass over synthetic data; it has no repeated trials, warm-up protocol, confidence intervals, or cross-machine controls and should not be used as a comparative performance benchmark.
 
 ## Roadmap
 
