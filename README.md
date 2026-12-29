@@ -13,9 +13,12 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/h3-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/h3-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/h3-cookbook/actions/workflows/ci.yml)
 
+
 ## Purpose and scope
 
 An **H3 geospatial indexing and hexagonal aggregation cookbook** for point-to-cell conversion, spatial binning, visualization, resolution comparisons, and DuckDB integration. Deterministic fixtures and automated checks illustrate the documented patterns for GIS analysts and data engineers. Choose cell resolution and aggregation methods based on the analytical question, scale, and privacy context; aggregated geography can still carry disclosure risk.
+
+Data scientists, urban planners, and logistics analysts who aggregate point data into hierarchical global cells. H3 uses mostly hexagonal cells with a small number of pentagons; cell area and shape vary by location, so H3 should not be treated as an equal-area grid.
 
 ## Status
 
@@ -26,10 +29,6 @@ An **H3 geospatial indexing and hexagonal aggregation cookbook** for point-to-ce
 **What it contributes:** Part of the ZQM Computing public geospatial portfolio. This repository provides runnable H3 examples and supporting documentation; its suitability for a specific workflow depends on the user's data, runtime, and validation requirements. The umbrella index for the series is [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks).
 
 **Standing:** This repository provides runnable H3 examples and automated checks. CI results apply to the tested commit and environment; they do not establish production deployment or end-to-end integration. This repository is standalone — no other repository or deployment depends on it.
-
-## Who this is for
-
-Data scientists, urban planners, and logistics analysts who aggregate point data into hierarchical global cells. H3 uses mostly hexagonal cells with a small number of pentagons; cell area and shape vary by location, so H3 should not be treated as an equal-area grid.
 
 ## Prerequisites
 
@@ -50,7 +49,9 @@ python examples/01-indexing/run.py
 python examples/02-aggregation/run.py
 ```
 
-## Usage
+## Examples / Patterns
+
+### Usage
 
 Each pattern is a self-contained, runnable example. Start from the
 [Quickstart](#quickstart), then open any entry in the [Patterns](#patterns)
@@ -58,7 +59,7 @@ table and run it end to end. Copy the pattern into your own project and
 swap in your data — the patterns are reference implementations, not a
 package to install.
 
-## Patterns
+### Patterns
 
 | # | Example | What it demonstrates |
 | --- | --------- | ---------------------- |
@@ -69,7 +70,7 @@ package to install.
 | 05 | `05-duckdb-integration` | H3 in analytical SQL via the DuckDB H3 community extension |
 | 06 | `06-performance` | Single-run synthetic timing demonstration: indexing, cell centers, aggregation, and grid-disk calls |
 
-## Repository layout
+### Repository layout
 
 ```text
 h3-cookbook/
@@ -86,6 +87,8 @@ h3-cookbook/
 
 ## Validation
 
+### Validation
+
 ```bash
 python -m pip install -e .
 python -m pip install pytest ruff
@@ -96,43 +99,45 @@ python -m pytest -q
 
 CI installs the declared runtime dependencies, enforces Ruff lint and formatting checks across `examples/` and `tests/`, and executes all six examples, checks expected output markers, validates generated PNG artifacts, and compiles every example. The DuckDB integration test installs and loads the H3 community extension, so it also requires network access to the DuckDB extension repository. Example 06 reports one local timing pass over synthetic data; it has no repeated trials, warm-up protocol, confidence intervals, or cross-machine controls and should not be used as a comparative performance benchmark.
 
-## Roadmap
+### Documentation and validation
 
-- Parent/child traversal patterns for drill-down dashboards
-- H3 + GeoParquet: storing cell IDs as partition columns
-- Compact vs. uncompacted set trade-offs at scale
+For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+
+The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
 
 ## Coordinate reference systems and spatial semantics
+
+### Coordinate reference systems and spatial semantics
 
 H3 indexes latitude/longitude coordinates on a global spherical grid. Validate input coordinate order and units before indexing; do not pass projected easting/northing values as latitude/longitude. H3 cells are not equal-area: cell area and shape vary by location, and pentagons are present. Resolution selection, boundary behavior, and aggregation semantics must match the analytical question. H3 aggregation does not itself anonymize location data.
 
 ## Data provenance and licensing
 
+### Data provenance and licensing
+
 The cookbook examples use deterministic synthetic fixtures. They demonstrate indexing and aggregation behavior, not observed population, traffic, asset, or environmental patterns. When adapting the examples, retain source provenance, coordinate reference, resolution, aggregation method, and uncertainty. Repository code is MIT-licensed; H3, DuckDB, Python dependencies, and external datasets retain their own licenses and terms.
 
 ## Performance and operational limits
 
+### Performance and operational limits
+
 CI exercises bounded fixtures and checks the documented examples. It does not benchmark large-scale indexing, memory use, query throughput, or distributed execution. Performance depends on point count, resolution, aggregation strategy, geometry conversion, DuckDB extension behavior, and hardware. Choose resolution and partitioning with representative data rather than extrapolating from synthetic fixtures.
 
-## Security and privacy
+## Security
+
+### Security and privacy
 
 Fine-resolution H3 cells can still identify or expose sensitive locations. Apply aggregation thresholds, spatial coarsening, suppression, and access controls appropriate to the data before publishing cell counts or maps. Treat external datasets and file paths as untrusted, and do not commit private location data or credentials.
 
 ## Relationships
 
+### Relationships
+
 - **Embedded analytics:** [DuckDB Spatial cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) documents related query patterns.
 - **Geospatial index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the wider ZQM Computing cookbook series.
 - The repository is standalone; these links are documentation references, not runtime dependencies.
 
-## Maintenance
-
-Maintained independently by ZQM Computing. Package metadata requires Python 3.11+; CI tests Python 3.12 on the configured self-hosted Linux runner, running Ruff and pytest. Current workflow results apply only to the exact tested commit. Markdown-only changes are excluded by workflow path filters.
-
-## Contributing
-
-See [CONTRIBUTING.md](https://github.com/ZQM-Computing/h3-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
-## More from this series
+### More from this series
 
 - [postgis-cookbook](https://github.com/ZQM-Computing/postgis-cookbook) — PostGIS SQL examples: spatial indexing, joins & KNN, SRID management, vector tiles, data quality, partitioning
 - [duckdb-spatial-cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) — DuckDB Spatial patterns for analytical geospatial SQL: GeoParquet, spatial joins, KNN, H3 aggregation — no server required
@@ -149,13 +154,25 @@ See [CONTRIBUTING.md](https://github.com/ZQM-Computing/h3-cookbook/blob/main/CON
 - [proxmox-ceph-operations](https://github.com/ZQM-Computing/proxmox-ceph-operations) — Proxmox VE + Ceph operations runbooks: health checks, backup discipline, OSD replacement, upgrade checklists
 - [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) — Umbrella index for all ZQM geospatial pattern repos
 
-## Documentation and validation
+## Maintenance
 
-For setup instructions, reproducible examples, data provenance, CRS/SRID assumptions, security guidance, and dependency labels, follow the [ZQM geospatial repository documentation standard](https://github.com/ZQM-Computing/geospatial-cookbooks/blob/main/docs/repository-documentation-standard.md).
+### Maintenance
 
-The configured CI workflow is the source of truth for automated checks. A passing workflow establishes only that its checks passed for that commit; it does not certify production deployment or prove that every dependency and operating environment was covered.
+Maintained independently by ZQM Computing. Package metadata requires Python 3.11+; CI tests Python 3.12 on the configured self-hosted Linux runner, running Ruff and pytest. Current workflow results apply only to the exact tested commit. Markdown-only changes are excluded by workflow path filters.
+
+### Roadmap
+
+- Parent/child traversal patterns for drill-down dashboards
+- H3 + GeoParquet: storing cell IDs as partition columns
+- Compact vs. uncompacted set trade-offs at scale
+
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/ZQM-Computing/h3-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
+
+### License
 
 MIT — see LICENSE file.
 
