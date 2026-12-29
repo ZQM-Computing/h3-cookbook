@@ -100,6 +100,32 @@ CI installs the declared runtime dependencies, enforces Ruff lint and formatting
 - H3 + GeoParquet: storing cell IDs as partition columns
 - Compact vs. uncompacted set trade-offs at scale
 
+## Coordinate reference systems and spatial semantics
+
+H3 indexes latitude/longitude coordinates on a global spherical grid. Validate input coordinate order and units before indexing; do not pass projected easting/northing values as latitude/longitude. H3 cells are not equal-area: cell area and shape vary by location, and pentagons are present. Resolution selection, boundary behavior, and aggregation semantics must match the analytical question. H3 aggregation does not itself anonymize location data.
+
+## Data provenance and licensing
+
+The cookbook examples use deterministic synthetic fixtures. They demonstrate indexing and aggregation behavior, not observed population, traffic, asset, or environmental patterns. When adapting the examples, retain source provenance, coordinate reference, resolution, aggregation method, and uncertainty. Repository code is MIT-licensed; H3, DuckDB, Python dependencies, and external datasets retain their own licenses and terms.
+
+## Performance and operational limits
+
+CI exercises bounded fixtures and checks the documented examples. It does not benchmark large-scale indexing, memory use, query throughput, or distributed execution. Performance depends on point count, resolution, aggregation strategy, geometry conversion, DuckDB extension behavior, and hardware. Choose resolution and partitioning with representative data rather than extrapolating from synthetic fixtures.
+
+## Security and privacy
+
+Fine-resolution H3 cells can still identify or expose sensitive locations. Apply aggregation thresholds, spatial coarsening, suppression, and access controls appropriate to the data before publishing cell counts or maps. Treat external datasets and file paths as untrusted, and do not commit private location data or credentials.
+
+## Relationships
+
+- **Embedded analytics:** [DuckDB Spatial cookbook](https://github.com/ZQM-Computing/duckdb-spatial-cookbook) documents related query patterns.
+- **Geospatial index:** [geospatial-cookbooks](https://github.com/ZQM-Computing/geospatial-cookbooks) indexes the wider ZQM Computing cookbook series.
+- The repository is standalone; these links are documentation references, not runtime dependencies.
+
+## Maintenance
+
+Maintained independently by ZQM Computing. Package metadata requires Python 3.11+; CI tests Python 3.12 on the configured self-hosted Linux runner, running Ruff and pytest. Current workflow results apply only to the exact tested commit. Markdown-only changes are excluded by workflow path filters.
+
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/ZQM-Computing/h3-cookbook/blob/main/CONTRIBUTING.md). Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
