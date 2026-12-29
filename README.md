@@ -13,9 +13,11 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg) ![GitHub](https://img.shields.io/github/stars/ZQM-Computing/h3-cookbook?style=social)
 [![CI](https://github.com/ZQM-Computing/h3-cookbook/actions/workflows/ci.yml/badge.svg)](https://github.com/ZQM-Computing/h3-cookbook/actions/workflows/ci.yml)
 
+## Purpose and scope
+
 An **H3 geospatial indexing and hexagonal aggregation cookbook** for point-to-cell conversion, spatial binning, visualization, resolution comparisons, and DuckDB integration. Deterministic fixtures and automated checks illustrate the documented patterns for GIS analysts and data engineers. Choose cell resolution and aggregation methods based on the analytical question, scale, and privacy context; aggregated geography can still carry disclosure risk.
 
-## Repository role and status
+## Status
 
 **Status:** Active, public.
 
