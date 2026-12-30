@@ -13,6 +13,7 @@ The README requires Python 3.11+ and states that project installation includes:
 Install the project in an isolated environment from the repository root:
 
 Linux/macOS:
+
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
@@ -23,6 +24,7 @@ python examples/02-aggregation/run.py
 ```
 
 Windows PowerShell:
+
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
