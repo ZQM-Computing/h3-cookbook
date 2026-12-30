@@ -30,6 +30,10 @@ Data scientists, urban planners, and logistics analysts who aggregate point data
 
 **Standing:** This repository provides runnable H3 examples and automated checks. CI results apply to the tested commit and environment; they do not establish production deployment or end-to-end integration. This repository is standalone — no other repository or deployment depends on it.
 
+## Installation
+
+See [docs/installation.md](docs/installation.md) for software setup, platform prerequisites, and verification boundaries.
+
 ## Prerequisites
 
 - Python 3.11+
